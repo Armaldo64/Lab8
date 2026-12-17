@@ -24,16 +24,25 @@ Añade otro ejemplo con print y su resultado esperado en un comentario.
 Haz un commit: "Resuelve ejercicio 2".
 """
 
-# TODO: importa PRODUCTOS desde datos.
 from datos import PRODUCTOS
-# TODO: importa generar_reporte desde operaciones.
 from operaciones import generar_reporte
 
-# TODO: una vez completadas las importaciones, descomenta estas líneas.
 
-print(generar_reporte(PRODUCTOS))
+if __name__ == "__main__":
+    print(generar_reporte(PRODUCTOS))
+    print(generar_reporte([]))
 
+    productos_extra = [
+        {"nombre": "jugo", "precio": 12, "stock": 4, "categoria": "bebida"},
+        {"nombre": "galleta", "precio": 3, "stock": 2, "categoria": "postre"},
+    ]
+    print(generar_reporte(productos_extra))
 
-print(generar_reporte([]))
-
-# TODO: añade otro ejemplo con print y su resultado esperado en un comentario.
+    # Resultado esperado para productos_extra:
+    # {
+    #     "disponibles": ["jugo", "galleta"],
+    #     "valor_total": 54,
+    #     "hay_agotados": False,
+    #     "categorias": {"bebida", "postre"},
+    #     "precios_con_recargo": [("jugo", 13.2), ("galleta", 3.3)],
+    # }
